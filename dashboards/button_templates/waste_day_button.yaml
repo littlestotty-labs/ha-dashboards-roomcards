@@ -16,6 +16,8 @@ waste_day_button:
       - padding: 0px
       - size: 200%
     card:
+
+      - background-color: var(--selected-color)
       - background-image: |
           [[[ 
             var images = states["sensor.next_bins_type"].state; 

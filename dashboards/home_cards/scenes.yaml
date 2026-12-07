@@ -49,11 +49,10 @@ cards:
         entity: input_boolean.its_christmas
         state: "on"
     card:
-      - type: custom:button-card
-        template: bubble_scene
-        entity: input_boolean.xmas_switch
-        variables:
-          name: Xmas
-          icon: mdi:pine-tree-variant-outline
-          entity: input_boolean.xmas_switch
-          colour: "#FFD200"
+      type: custom:button-card
+      template: bubble_scene
+      entity: input_boolean.xmas_switch
+      variables:
+        name: Xmas
+        icon: mdi:pine-tree-variant-outline
+        colour: "#FFD200"

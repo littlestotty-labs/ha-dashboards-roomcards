@@ -133,14 +133,15 @@ cards:
         name: Pedestal Fan
         variables:
           attribute_entity: sensor.plug_purple_2_power_2
-      # - type: custom:button-card
-      #   template: bubble_heater
-      #   entity: switch.plug_purple_2
-      #   name: Heated Throw
-      #   variables:
-      #     attribute_entity: sensor.plug_purple_2_power_2
-      - type: custom:gap-card
-        height: 30px
+      - type: custom:button-card
+        template: bubble_base
+        entity: switch.smart_switch_s4
+        name: Printer
+        variables:
+          icon: mdi:printer
+          attribute_entity: sensor.hp_color_laserjet_mfp_m277dw
+      # - type: custom:gap-card
+      #   height: 30px
   # - type: horizontal-stack
   #   cards:
   #     - type: custom:button-card

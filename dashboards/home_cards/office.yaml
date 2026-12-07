@@ -37,12 +37,17 @@ label: |
     const temp = parseFloat(states['sensor.office_temp_humidity_temperature'].state).toFixed(1);
     const hum = parseFloat(states['sensor.office_temp_humidity_humidity'].state).toFixed(1);
     let tempColor = 'inherit';
-    if (temp >= 29) tempColor = 'red';
+    if (temp >= 30) tempColor = 'red';
     else if (temp >= 27) tempColor = '#f58f01ff';
     else if (temp < 17) tempColor = '#25a6f1ff';
     let humColor = 'inherit';
     if (hum >= 70) humColor = 'red';
-    return `<span>${temp}°C </span> • <span ">${hum}%</span>`;
+
+    return `
+      <span style="color: ${tempColor}">${temp}°C </span>
+      •
+      <span style="color: ${humColor}">${hum}%</span>
+    `;
   ]]]
 
 custom_fields:
