@@ -107,7 +107,6 @@ grahams-dark:
   # bubble-sub-button-background-color: var(--card-background-color)
 
 
-
   bubble-border-radius: var(--ha-card-border-radius)
   popup-header-background: rgb(46, 46, 46)
   bubble-main-background-color: var(--card-background-color)

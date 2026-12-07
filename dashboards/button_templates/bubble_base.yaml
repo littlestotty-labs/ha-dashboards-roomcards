@@ -21,33 +21,33 @@ bubble_base:
   icon: "[[[ return variables.icon]]]"
   state_display: |
     [[[
-      if (entity.state === 'unavailable' || entity.state === 'unknown') return 'Offline';
+      // 1. Check if main entity is missing, offline, or off
+      if (!entity || ['unavailable', 'unknown'].includes(entity.state)) return 'Offline';
+      if (entity.state === 'off') return 'Off';
 
-      // 1. If main entity is missing or turned off, immediately return 'Off'
-      if (!entity || entity.state == 'off') return 'Off';
-      
       const attrEnt = variables.attribute_entity;
-      
+
       // 2. If attribute_entity exists and is registered in HA
       if (attrEnt && hass.states[attrEnt]) {
         const attrState = hass.states[attrEnt].state;
-        
-        // If the sensor itself is turned off, just show 'On'
-        if (attrState === 'off') return 'On';
-        
-        // If the sensor is on (for binary sensors) or has a value, show it
-        if (attrState === 'on') return 'On';
-        
-        // Fetch the unit of measurement attribute dynamically, fallback to empty string if missing
+
+        // Binary/simple states
+        if (attrState === 'off' || attrState === 'on') return 'On';
+
+        // Charging states -> Sentence case + replace underscores with spaces
+        const chargingStates = ['discharging', 'charging', 'full', 'not_charging'];
+        if (chargingStates.includes(attrState)) {
+          const clean = attrState.replace(/_/g, ' ').trim();
+          return clean.charAt(0).toUpperCase() + clean.slice(1).toLowerCase();
+        }
+
+        // Any other sensor value -> Show 'On (value unit)'
         const unit = hass.states[attrEnt].attributes.unit_of_measurement || '';
-        
-        // Return the sensor value with its native unit (trimmed to clean up extra spaces)
-        return 'On (' + `${attrState} ${unit}`.trim() + ')';
+        return `On (${`${attrState} ${unit}`.trim()})`;
       }
-      
-      // 3. Fallback: If attribute_entity is missing, use the main entity's state text
-      if (entity.state === 'on') {return 'On';}
-      return entity.state;
+
+      // 3. Fallback if attribute_entity is missing
+      return entity.state === 'on' ? 'On' : entity.state;
     ]]]
   state:
     - value: "unavailable"
@@ -60,7 +60,7 @@ bubble_base:
         name:
           - color: grey
     - operator: template
-      value: "[[[ return entity && ['off', 'Weekend','City Based' ].includes(entity.state); ]]]"
+      value: "[[[ return entity && ['off', 'Weekend','City Based' ,'discharging','not_charging'].includes(entity.state); ]]]"
       id: state_off
       styles:
         img_cell:
@@ -74,7 +74,7 @@ bubble_base:
         state:
           - color: var(--bubble-switch-status-off)
     - operator: template
-      value: "[[[ return entity && ['on', 'Home Based'].includes(entity.state); ]]]"
+      value: "[[[ return entity && ['on', 'Home Based', 'charging', 'full'].includes(entity.state); ]]]"
       id: state_on
       styles:
         card:

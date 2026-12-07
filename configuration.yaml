@@ -34,55 +34,55 @@ lovelace:
       show_in_sidebar: false
       filename: dashboards/grahams_dash.yaml
   resources:
-    - url: /hacsfiles/lovelace-horizon-card/lovelace-horizon-card.js
+    - url: /local/community/lovelace-horizon-card/lovelace-horizon-card.js
       type: module
-    - url: /hacsfiles/mini-media-player/mini-media-player-bundle.js
+    - url: /local/community/mini-media-player/mini-media-player-bundle.js
       type: module
-    #    - url: /hacsfiles/lovelace-paper-buttons-row/paper-buttons-row.js
-    - url: /hacsfiles/apexcharts-card/apexcharts-card.js
+    #    - url: /local/community/lovelace-paper-buttons-row/paper-buttons-row.js
+    - url: /local/community/apexcharts-card/apexcharts-card.js
       type: module
-    - url: /hacsfiles/mini-graph-card/mini-graph-card-bundle.js
+    - url: /local/community/mini-graph-card/mini-graph-card-bundle.js
       type: module
-    #    - url: /hacsfiles/android-tv-card/universal-remote-card.min.js
-    - url: /hacsfiles/kiosk-mode/kiosk-mode.js
+    #    - url: /local/community/android-tv-card/universal-remote-card.min.js
+    - url: /local/community/kiosk-mode/kiosk-mode.js
       type: module
-    - url: /hacsfiles/lovelace-layout-card/layout-card.js
+    - url: /local/community/lovelace-layout-card/layout-card.js
       type: module
-    #    - url: /hacsfiles/light-entity-card/light-entity-card.js
-    #    - url: /hacsfiles/hass-swipe-navigation/swipe-navigation.js
-    #    - url: /hacsfiles/power-table-card/powertable-card.js
-    - url: /hacsfiles/lovelace-auto-entities/auto-entities.js
+    #    - url: /local/community/light-entity-card/light-entity-card.js
+    #    - url: /local/community/hass-swipe-navigation/swipe-navigation.js
+    #    - url: /local/community/power-table-card/powertable-card.js
+    - url: /local/community/lovelace-auto-entities/auto-entities.js
       type: module
-    - url: /hacsfiles/Bubble-Card/bubble-card.js
+    - url: /local/community/Bubble-Card/bubble-card.js
       type: module
-    - url: /hacsfiles/lovelace-card-mod/card-mod.js
+    - url: /local/community/lovelace-card-mod/card-mod.js
       type: module
-    #    - url: /hacsfiles/my-cards/my-button.js
-    #    - url: /hacsfiles/my-cards/my-slider-v2.js
-    #    - url: /hacsfiles/my-cards/my-slider.js
-    #    - url: /hacsfiles/my-cards/my-cards.js
-    - url: /hacsfiles/button-card/button-card.js
+    #    - url: /local/community/my-cards/my-button.js
+    #    - url: /local/community/my-cards/my-slider-v2.js
+    #    - url: /local/community/my-cards/my-slider.js
+    #    - url: /local/community/my-cards/my-cards.js
+    - url: /local/community/button-card/button-card.js
       type: module
-    - url: /hacsfiles/lovelace-template-entity-row/template-entity-row.js
+    - url: /local/community/lovelace-template-entity-row/template-entity-row.js
       type: module
-    #    - url: /hacsfiles/lovelace-template-entity-row/rollup.config.js
-    - url: /hacsfiles/decluttering-card/decluttering-card.js
+    #    - url: /local/community/lovelace-template-entity-row/rollup.config.js
+    - url: /local/community/decluttering-card/decluttering-card.js
       type: module
-    - url: /hacsfiles/lovelace-expander-card/expander-card.js
+    - url: /local/community/lovelace-expander-card/expander-card.js
       type: module
-    - url: /hacsfiles/stack-in-card/stack-in-card.js
+    - url: /local/community/stack-in-card/stack-in-card.js
       type: module
-    - url: /hacsfiles/clock-weather-card/clock-weather-card.js
+    - url: /local/community/clock-weather-card/clock-weather-card.js
       type: module
-    - url: /hacsfiles/vertical-stack-in-card/vertical-stack-in-card.js
+    - url: /local/community/vertical-stack-in-card/vertical-stack-in-card.js
       type: module
-    #    - url: /hacsfiles/bom-radar-card/bom-radar-card.js
-    - url: /hacsfiles/custom-brand-icons/custom-brand-icons.js
+    #    - url: /local/community/bom-radar-card/bom-radar-card.js
+    - url: /local/community/custom-brand-icons/custom-brand-icons.js
       type: module
-    - url: /hacsfiles/lovelace-mushroom-better-sliders/mushroom.js
+    - url: /local/community/lovelace-mushroom-better-sliders/mushroom.js
       type: module
 
-#button_card_templates: !include_dir_merge_named /hacsfiles/creative-button-card-templates/
+#button_card_templates: !include_dir_merge_named /local/community/creative-button-card-templates/
 
 automation: !include automations.yaml
 script: !include scripts.yaml
@@ -184,6 +184,20 @@ media_player:
   - platform: emby
     host: 10.0.0.26
     api_key: !secret emby_api_key
+
+  - platform: universal
+    name: Living Room Shield Master
+    children:
+      - media_player.nvidia_shield
+      - media_player.android_tv_10_0_0_26
+    active_child_template: >
+      {% if is_state('media_player.nvidia_shield', 'playing') or is_state('media_player.nvidia_shield', 'paused') %}
+        media_player.nvidia_shield
+      {% else %}
+        media_player.android_tv_10_0_0_26
+      {% endif %}
+
+
 
 input_number:
   slider1:

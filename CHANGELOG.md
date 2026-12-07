@@ -1,5 +1,26 @@
 # Changelog
 
+## [2.8.0] - 2026-12-07
+
+### Added
+- Subwoofer button in the Lounge popup (`switch.smart_switch_s3`, `bubble_lookalike`, `mdi:speaker`) for manual toggling while Spotify plays over Wi-Fi, where no entity reports soundbar power
+- Subwoofer follows AV scenes in the Lounge flow: `switch.turn_on` wired to the movie/wii/music outputs of the scene dispatch, plus a new AV-only `Scenes still on?` check (movie/wii/reading) firing `switch.turn_off` when the last AV scene ends; Chill and Whatsapp deliberately excluded from that check
+- Printer button in the Office popup (`switch.smart_switch_s4`, `bubble_base`, HP M277dw as attribute entity)
+- `Living Room Shield Master` universal media player in `configuration.yaml`, selecting between the NVIDIA Shield and Android TV child by playback state
+
+### Changed
+- Lovelace resource URLs migrated from `/hacsfiles/` to `/local/community/`
+- `bubble_base` state display reworked: charging states (`charging`/`discharging`/`full`/`not_charging`) render as sentence-cased labels and map onto the on/off colour states; the null-entity check now runs first
+- Office room-card temp/humidity label now applies its computed colours to the spans (they were calculated but never emitted) and the red threshold moved 29 → 30 °C to match the bedroom card
+- Xmas scene card indentation fixed in `home_cards/scenes.yaml` (was a list under `card:`, now a mapping) and its duplicate `entity` variable dropped
+- Home view restructured in `ui-lovelace.yaml`: scene bar, room grid, petrol card, toolbar and all popups now nest under one vertical-stack
+- Bedroom popup empty column replaced by a 40px gap card, with commented-out mobile-charge buttons staged; Office popup gap card commented out; Lounge popup empty column replaced by the subwoofer button
+- Waste-day button card background now sets `background-color: var(--selected-color)`
+
+### Removed
+- Inert diagnostic nodes from the Lounge flow: two unwired state-check functions and three `Poll Shield Box` poll-state nodes left over from the soundbar investigation
+- The two dead state-driven subwoofer nodes (the `media_player.soundbar` trigger and its power-check function), superseded by the scene-driven approach
+
 ## [2.7.0] - 2026-10-19
 
 ### Added

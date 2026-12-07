@@ -80,8 +80,12 @@ cards:
         name: Pedestal Fan
         icon: mdi:fan
 
-      - type: custom:bubble-card
-        card_type: empty-column
+      - type: custom:button-card
+        template: bubble_lookalike
+        entity: switch.smart_switch_s3
+        name: Subwoofer
+        icon: mdi:speaker
+
       # - type: custom:button-card
       #   template: bubble_lookalike
       #   entity: switch.plug_purple_22

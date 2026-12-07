@@ -54,8 +54,23 @@ cards:
         icon: mdi:fan
         variables:
           attribute_entity: sensor.plug_blue_power
-      - type: custom:bubble-card
-        card_type: empty-column
+      # - type: custom:button-card
+      #   template: bubble_base
+      #   entity: sensor.sm_s906e_battery_state
+      #   name: Mobile Charge
+      #   icon: mdi:cellphone-charging
+      #   variables:
+      #     attribute_entity: sensor.sm_s906e_battery_state
+      # - type: custom:button-card
+      #   template: bubble_base
+      #   entity: sensor.sm_s926b_battery_state
+      #   name: Mobile Charge
+      #   icon: mdi:cellphone-charging
+      #   variables:
+      #     attribute_entity: sensor.sm_s926e_battery_state
+
+      - type: custom:gap-card
+        height: 40px
   - type: custom:decluttering-card
     template: separator
     variables:
