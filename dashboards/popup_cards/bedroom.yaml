@@ -14,7 +14,36 @@ margin_top_mobile: "-30px"
 margin_top_desktop: "-30px"
 button_type: name
 show_header: true
+sub_button:
+  main:
+    - entity: sensor.sm_s926b_battery_state
+      name: "{{ states('sensor.sm_s926b_battery_level') | int }}%"
+      icon: mdi:cellphone
+      show_name: true
+      show_state: false
+      show_icon: true
+      show_background: false
+    - entity: sensor.sm_s906e_battery_state
+      name: "{{ states('sensor.sm_s906e_battery_level') | int }}%"
+      icon: mdi:cellphone
+      show_name: true
+      show_state: false
+      show_icon: true
+      show_background: false
+  bottom: []
 styles: |
+  /* ===== CHIP SPACING KNOBS - change these two numbers ===== */
+  /* ===== chip-gap started at 8, chip-close-gap started at 22 ===== */
+  .bubble-header {
+    --chip-gap: 6px; 
+    --chip-close-gap: 3px
+    margin-inline-end: var(--chip-close-gap) !important;
+  }
+  .bubble-header .bubble-sub-button-container {
+    gap: var(--chip-gap) !important;
+    inset-inline-end: 0 !important;
+  }
+  /* ===== end chip spacing knobs ===== */
   .bubble-pop-up-background {
     background: var(--popup-header-background) !important;
   }
@@ -23,6 +52,7 @@ styles: |
   } 
   .bubble-close-button {
     background-color: var(--popup-header-background) !important;
+    margin-left: -5px !important;
   }    
   .bubble-close-icon {
     --mdc-icon-size: 40px !important;
@@ -41,7 +71,48 @@ styles: |
       border: none !important;
       box-shadow: none !important;
       background-color: transparent !important;
+      margin-right: 0px !important;
   }
+  .bubble-header .bubble-sub-button-container .bubble-sub-button:nth-of-type(1),
+  .bubble-header .bubble-sub-button-container .bubble-sub-button:nth-of-type(1) .bubble-sub-button-name-container {
+    color: ${(() => {
+      const st = (hass.states['sensor.sm_s926b_battery_state'] || {}).state;
+      const lv = Number((hass.states['sensor.sm_s926b_battery_level'] || {}).state);
+      if (st === 'charging' || st === 'full') return '#359a4d';
+      if (lv <= 20) return '#c74b4b';
+      if (lv < 85) return 'var(--room-bedroom)';
+      return '#359a4d';
+    })()} !important;
+    padding: 0px 0px 0px 0px !important;
+    transition: color 0.4s ease;
+  }
+  .bubble-header .bubble-sub-button-container .bubble-sub-button:nth-of-type(1) .bubble-sub-button-icon {
+    color: rgba(70, 125, 208, 0.95) !important;
+  }
+  .bubble-header .bubble-sub-button-container .bubble-sub-button:nth-of-type(2),
+  .bubble-header .bubble-sub-button-container .bubble-sub-button:nth-of-type(2) .bubble-sub-button-name-container {
+    color: ${(() => {
+      const st = (hass.states['sensor.sm_s906e_battery_state'] || {}).state;
+      const lv = Number((hass.states['sensor.sm_s906e_battery_level'] || {}).state);
+      if (st === 'charging' || st === 'full') return '#359a4d';;
+      if (lv <= 20) return '#c74b4b';
+      if (lv < 85) return 'var(--room-bedroom)';
+      return '#359a4d';
+    })()} !important;
+    padding: 0px 0px 0px 0px !important;
+    transition: color 0.4s ease;
+  }
+  .bubble-header .bubble-sub-button-container .bubble-sub-button:nth-of-type(2) .bubble-sub-button-icon {
+    color: rgba(233, 93, 210, 0.95) !important;
+  }
+  ${subButtonIcon[0].setAttribute("icon",
+    hass.states['sensor.sm_s926b_battery_state'].state === 'charging'
+      ? 'mdi:cellphone-charging'
+      : 'mdi:cellphone')}
+  ${subButtonIcon[1].setAttribute("icon",
+    hass.states['sensor.sm_s906e_battery_state'].state === 'charging'
+      ? 'mdi:cellphone-charging'
+      : 'mdi:cellphone')}
 cards:
   - type: custom:gap-card
     height: 40px
@@ -134,11 +205,11 @@ cards:
             - height: 50px
             - border-radius: 10px
             - padding: 5px 0px 5px 5px
-            - background: |
-                [[[
-                  if (entity.state == 'on') return 'red';
-                  else return 'var(--card-background-color)';
-                ]]]
+            # - background: |
+            #     [[[
+            #       if (entity.state == 'on') return 'red';
+            #       else return 'var(--card-background-color)';
+            #     ]]]
           img_cell:
             - background-color: |
                 [[[ if (entity.state === "on")

@@ -197,6 +197,9 @@ media_player:
         media_player.android_tv_10_0_0_26
       {% endif %}
 
+logger:
+  logs:
+    custom_components.browser_mod: error
 
 
 input_number:

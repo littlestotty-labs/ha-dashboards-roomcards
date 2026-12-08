@@ -33,7 +33,7 @@ scene:
         icon:
           - color: "[[[ return variables.colour ]]]"
 
-    - id: state_on
-      styles:
-        icon:
-          - color: "[[[ return variables.colour ]]]"
+    # - id: state_on
+    #   styles:
+    #     icon:
+    #       - color: "[[[ return variables.colour ]]]"
