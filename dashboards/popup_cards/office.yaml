@@ -52,6 +52,132 @@ cards:
   - type: custom:decluttering-card
     template: separator
     variables:
+      - name: Sensors (Temp/Humidity)
+      - text_colour: var(--room-office)
+      - margin_top: "-5px"
+  # Status chips — heat + humidity, tappable for sensor history.
+  - type: horizontal-stack
+    cards:
+      - type: custom:button-card
+        entity: sensor.office_temp_humidity_temperature
+        icon: mdi:thermometer
+        show_state: false
+        show_label: false
+        tap_action:
+          action: more-info
+        name: |
+          [[[
+            const v = parseFloat(entity.state).toFixed(1);
+            return `${v}<span style="font-size: 11px; opacity: 0.75;">°C</span>`;
+          ]]]
+        styles:
+          grid:
+            - grid-template-areas: '"i n"'
+            - grid-template-columns: min-content auto
+            # Row hugs the icon+value line; leftover chip height is split
+            # evenly above/below instead of being dumped under the content.
+            - grid-template-rows: min-content
+            - gap: 6px
+            - align-items: center
+            - align-content: center
+            - justify-content: center
+          card:
+            # Fixed height + explicitly sized img_cell: height alone collapses
+            # the icon cell (button-card's default icon is absolutely
+            # positioned), padding alone lets the 1fr row inflate. Both = stable.
+            - height: 34px
+            - padding: 0 12px
+#            - border: 1px solid color-mix(in srgb, var(--room-bedroom) 30%, transparent)
+            - box-shadow: none
+#            - border-radius: var(--ha-card-border-radius)
+            - background: color-mix(in srgb, var(--room-bedroom) 10%, transparent)
+          img_cell:
+            - width: 18px
+            - height: 18px
+            - justify-self: center
+            - align-self: center
+          icon:
+            - width: 16px
+            - height: 16px
+            - position: relative
+            - color: |
+                [[[
+                  const t = parseFloat(entity.state);
+                  if (t >= 30) return 'red';
+                  if (t >= 27) return '#f58f01ff';
+                  if (t < 17) return '#25a6f1ff';
+                  return 'var(--primary-text-color)';
+                ]]]
+          name:
+            - font-size: 14px
+            - font-weight: 700
+            - color: |
+                [[[
+                  const t = parseFloat(entity.state);
+                  if (t >= 30) return 'red';
+                  if (t >= 27) return '#f58f01ff';
+                  if (t < 17) return '#25a6f1ff';
+                  return 'var(--primary-text-color)';
+                ]]]
+      - type: custom:button-card
+        entity: sensor.office_temp_humidity_humidity
+        icon: mdi:water-percent
+        show_state: false
+        show_label: false
+        tap_action:
+          action: more-info
+        name: |
+          [[[
+            const v = parseFloat(entity.state).toFixed(1);
+            return `${v}<span style="font-size: 11px; opacity: 0.75;">%</span>`;
+          ]]]
+        styles:
+          grid:
+            - grid-template-areas: '"i n"'
+            - grid-template-columns: min-content auto
+            # Row hugs the icon+value line; leftover chip height is split
+            # evenly above/below instead of being dumped under the content.
+            - grid-template-rows: min-content
+            - gap: 6px
+            - align-items: center
+            - align-content: center
+            - justify-content: center
+          card:
+            # Fixed height + explicitly sized img_cell: height alone collapses
+            # the icon cell (button-card's default icon is absolutely
+            # positioned), padding alone lets the 1fr row inflate. Both = stable.
+            - height: 34px
+            - padding: 0 12px
+            - border: 1px solid color-mix(in srgb, var(--room-office) 30%, transparent)
+#            - border: 1px solid color-mix(in srgb, var(--room-bedroom) 30%, transparent)
+            - box-shadow: none
+#            - border-radius: var(--ha-card-border-radius)
+            - background: color-mix(in srgb, var(--room-bedroom) 10%, transparent)
+          img_cell:
+            - width: 18px
+            - height: 18px
+            - justify-self: center
+            - align-self: center
+          icon:
+            - width: 16px
+            - height: 16px
+            - position: relative
+            - color: |
+                [[[
+                  return parseFloat(entity.state) >= 70
+                    ? 'red' : 'var(--primary-text-color)';
+                ]]]
+          name:
+            - font-size: 14px
+            - font-weight: 700
+            - color: |
+                [[[
+                  return parseFloat(entity.state) >= 70
+                    ? 'red' : 'var(--primary-text-color)';
+                ]]]
+  - type: custom:decluttering-card
+    template: separator
+    variables:
       - name: Lights
       - text_colour: var(--room-office)
       - margin_top: "-5px"
