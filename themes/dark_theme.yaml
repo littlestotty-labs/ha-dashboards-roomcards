@@ -116,13 +116,13 @@ grahams-dark:
   # bubble-icon-background-color: var(--secondary-background-color)
   #bubble-icon-background-color: rgba(57, 57, 57, 1)
   bubble-icon-background-color: rgba(50, 50, 50, 1)
-  bubble-icon-background-color-on: white
+  bubble-icon-background-color-on: rgb(160, 186, 214)
   bubble-icon-color-off: var(--primary-color)
-  #bubble-icon-color-on: "rgba(0, 148, 193, 1)"
+  bubble-icon-color-on: "rgb(45, 100, 156)"
   #bubble-icon-glow-on: "rgba(0, 148, 193, 1)"
   bubble-timer-color-on: "rgb(132, 194, 115)"
   # bubble-icon-color-on: "rgb(214, 96, 32)"
-  bubble-icon-color-on: "rgb(214, 114, 60)"
+  # bubble-icon-color-on: "rgb(214, 114, 60)"
   bubble-options-card-on: "rgba(72, 123, 182,1)"
   bubble-icon-glow-on: "rgb(55, 161, 248)"
 
@@ -132,9 +132,9 @@ grahams-dark:
   bubble-box-shadow: var(--ha-card-box-shadow)
   bubble-border: var(--ha-card-border-color)
   bubble-switch-text-off: var(--primary-color)
-  bubble-switch-text-on: "#ffffffff"
+  bubble-switch-text-on: "rgb(199, 222, 239)"
   bubble-switch-status-off: var(--primary-text-color)
-  bubble-switch-status-on: rgba(0,0,0,1)
+  bubble-switch-status-on: rgb(162, 187, 216)
   bubble-light-opacity: 0.5
   bubble-slider-background: linear-gradient(to right, rgba(35, 126, 172, 0.6) 0%,rgb(34, 174, 255)100%)
   bubble-slider-on: "linear-gradient(90deg, bubble-icon-glow-on) 0%, rgba(0,0,0,0.10) 100%)"

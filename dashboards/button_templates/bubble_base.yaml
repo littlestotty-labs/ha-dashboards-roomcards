@@ -54,7 +54,7 @@ bubble_base:
       id: state_unavailable
       styles:
         card:
-          - opacity: 0.5
+          - opacity: 0.6
         icon:
           - color: grey
         name:

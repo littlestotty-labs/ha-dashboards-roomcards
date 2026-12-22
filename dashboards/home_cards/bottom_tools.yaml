@@ -98,6 +98,10 @@ cards:
           - z-index: 1
 
   - type: custom:button-card
+    visibility:
+      - condition: state
+        entity: sensor.hp_color_laserjet_mfp_m277dw
+        state_not: unavailable
     tap_action:
       action: navigate
       navigation_path: "#room_printers"
@@ -123,10 +127,6 @@ cards:
         - box-shadow: none
         - background: transparent
         - position: relative
-        - display: |
-            [[[
-              return states['sensor.hp_color_laserjet_mfp_m277dw'].state !== 'unavailable' ? '' : 'none';
-            ]]]
       icon:
         - width: 90%
         - color: var(--primary-text-color)
@@ -138,6 +138,10 @@ cards:
           - z-index: 1
 
   - type: custom:button-card
+    visibility:
+      - condition: state
+        entity: input_boolean.purifier_vacuum
+        state_not: "off"
     tap_action:
       action: navigate
       navigation_path: "#room_bedroom"
@@ -159,10 +163,6 @@ cards:
         - box-shadow: none
         - background: transparent
         - position: relative
-        - display: |
-            [[[
-              return states['input_boolean.purifier_vacuum'].state !== 'off' ? '' : 'none';
-            ]]]
       icon:
         - width: 90%
         # - color: var(--ha-color-text-secondary)

@@ -11,7 +11,20 @@ template: room_card
 variables:
   accent_color: var(--room-lounge)
 name: Lounge
-icon: mdi:sofa
+icon: |
+  [[[
+    var roomicon = 'mdi:sofa';
+    var tvstate = states['media_player.living_room_shield_master'].state;
+
+    if (tvstate == 'playing') {
+      roomicon = 'mdi:youtube-tv';
+     } else if (tvstate == 'paused') {
+      roomicon = 'mdi:youtube-tv';
+    } else {
+      roomicon = 'mdi:sofa';
+    }
+      return roomicon;
+   ]]]  
 tap_action:
   navigation_path: '#room_lounge'
 show_label: true
@@ -40,6 +53,39 @@ label: |
       return lounge;
   ]]]
 custom_fields:
+  i:
+    card:
+      type: custom:mini-media-player
+      entity: media_player.living_room_shield_master
+      volume_stateless: true
+      toggle_power: true
+      group: false
+      artwork: full-cover
+      source: icon
+      show_icon: false
+      sound_mode: icon
+      artwork_border: true
+      hide:
+        icon: true
+        source: true
+        power: true
+        volume: true
+        controls: true
+        name: true
+        info: true
+      card_mod:
+        style: >
+          :host {
+            --mini-media-player-accent-color: lightblue !important;
+            --mini-media-player-progress-height: 2px;
+            --ha-card-border-radius: 3px;
+            --ha-border-style: none;
+            overflow: hidden !important;
+          }
+
+          ha-card {border-style: none;box-shadow: none; background: transparent
+          !important}
+
   btn:
     card:
       type: vertical-stack
@@ -67,3 +113,31 @@ custom_fields:
           entity: switch.tuya_pink_2
           icon: mdi:fan
 show_state: true
+styles:
+  custom_fields:
+    i:
+      - justify-content: start
+      - position: absolute
+      - left: 16px
+      - bottom: -10px
+      - height: 50px
+      - width: 67px
+      - margin: 10px 10px 29px -5px
+      - overflow: visible
+      - z-index: 2
+      - opacity: 1
+      - display: |
+          [[[
+            const tv = states['media_player.living_room_shield_master'];
+            if (!tv ) return 'none';
+            else if (tv.state === 'playing' || tv.state === 'paused') return 'block';            
+            return 'none';
+          ]]]
+state:
+  - value: playing
+    styles:
+      icon:
+        - color: >
+            [[[ return "color-mix(in srgb, " + variables.accent_color + ", black
+            1%)"; ]]]
+        - opacity: 0.6

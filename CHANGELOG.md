@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.9.0] - 2026-12-15
+
+### Added
+- Printer ink levels in the Office popup: new shared include `dashboards/includes/printer_ink.yaml` (the conditional ink block, gated on `sensor.hp_color_laserjet_mfp_m277dw` being available), pulled into `popup_cards/office.yaml` behind its own gap card and separator alongside the existing block in `popup_cards/printers.yaml`, so both pop-ups render from one source
+
+### Changed
+- `popup_cards/printers.yaml` slimmed by ~290 lines: the inline ink-level block replaced by `!include ../includes/printer_ink.yaml`
+- Printer and vacuum toolbar buttons in `bottom_tools.yaml` switched from a templated `styles.card.display` hide/show to native `visibility:` conditions (`sensor.hp_color_laserjet_mfp_m277dw` not unavailable; `input_boolean.purifier_vacuum` not off)
+- `switch.office_wall_r` (Desk Wall R — NAS power) in the Office popup is now status-only: `tap_action` and `hold_action` set to `none` so it cannot be toggled from the GUI, and the card renders at `opacity: 0.6` to match the existing unavailable-state dimming; switching it off still requires a graceful powerdown first
+- Dropped `initial: off` from `input_boolean.its_christmas` in `configuration.yaml`, so its state persists across restarts instead of being reset on boot
+
 ## [2.8.0] - 2026-12-07
 
 ### Added
