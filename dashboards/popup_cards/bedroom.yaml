@@ -155,9 +155,9 @@ cards:
             - height: 34px
             - padding: 0 12px
 #            - border: 1px solid color-mix(in srgb, var(--room-bedroom) 30%, transparent)
-            - box-shadow: none
+#            - box-shadow: none
 #            - border-radius: var(--ha-card-border-radius)
-            - background: color-mix(in srgb, var(--room-bedroom) 10%, transparent)
+#            - background: color-mix(in srgb, var(--room-bedroom) 10%, transparent)
           img_cell:
             - width: 18px
             - height: 18px
@@ -216,9 +216,9 @@ cards:
             - height: 34px
             - padding: 0 12px
 #            - border: 1px solid color-mix(in srgb, var(--room-bedroom) 30%, transparent)
-            - box-shadow: none
+#            - box-shadow: none
 #            - border-radius: var(--ha-card-border-radius)
-            - background: color-mix(in srgb, var(--room-bedroom) 10%, transparent)
+ #           - background: color-mix(in srgb, var(--room-bedroom) 10%, transparent)
           img_cell:
             - width: 18px
             - height: 18px
@@ -271,9 +271,9 @@ cards:
             - height: 34px
             - padding: 0 12px
 #            - border: 1px solid color-mix(in srgb, var(--room-bedroom) 30%, transparent)
-            - box-shadow: none
+#            - box-shadow: none
 #            - border-radius: var(--ha-card-border-radius)
-            - background: color-mix(in srgb, var(--room-bedroom) 10%, transparent)
+#            - background: color-mix(in srgb, var(--room-bedroom) 10%, transparent)
           img_cell:
             - width: 18px
             - height: 18px
@@ -300,7 +300,9 @@ cards:
                   if (pm >= 10) return '#c74b4b';
                   return 'var(--primary-text-color)';
                 ]]]
-  # Breathing room between the status line and the first control row.
+      - type: custom:gap-card
+        height: 30px
+ # Breathing room between the status line and the first control row.
   - type: custom:gap-card
     height: 40px
   - type: custom:decluttering-card
