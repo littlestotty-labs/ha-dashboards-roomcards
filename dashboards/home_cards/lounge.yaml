@@ -57,6 +57,9 @@ custom_fields:
     card:
       type: custom:mini-media-player
       entity: media_player.living_room_shield_master
+      tap_action:
+        action: navigate
+        navigation_path: '#room_lounge'
       volume_stateless: true
       toggle_power: true
       group: false
@@ -73,6 +76,7 @@ custom_fields:
         controls: true
         name: true
         info: true
+        progress: true
       card_mod:
         style: >
           :host {

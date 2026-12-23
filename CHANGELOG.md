@@ -1,4 +1,13 @@
-# Changelog
+## [2.10.0] - 2026-12-15
+
+### Added
+- New automation to check state of google calendar. any change triggers new automation instead of once per day allowing for manual updates 
+
+## [2.9.1] - 2026-12-15
+
+### Added
+- chip cards in office and bedroom popups. Office includes temp and humidity
+and bedroom has temp, humidity and air quality
 
 ## [2.9.0] - 2026-12-15
 

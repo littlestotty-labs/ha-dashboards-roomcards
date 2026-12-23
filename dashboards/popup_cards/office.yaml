@@ -203,6 +203,7 @@ cards:
       - name: WFH Status
       - text_colour: var(--room-office)
       - margin_top: "-5px"
+    
   - type: horizontal-stack
     cards:
       - type: custom:button-card
@@ -212,6 +213,8 @@ cards:
         variables:
           - attribute_entity: input_text.office_status
           - icon: mdi:chair-rolling
+        tap_action:
+          action: more-info
       - type: custom:gap-card
         height: 30px
   - type: custom:gap-card
