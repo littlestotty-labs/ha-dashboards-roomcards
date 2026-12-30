@@ -46,6 +46,7 @@ ha_vibecode_git/
 AGENTS.local.md.example
 AGENTS.md.bak
 .opencode_agents_md.sha256
+.opencode-safe-write-backups/
 
 # OpenCode and mcp install
 opencode/
