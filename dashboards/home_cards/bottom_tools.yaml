@@ -98,6 +98,52 @@ cards:
           - z-index: 1
 
   - type: custom:button-card
+    tap_action:
+      action: navigate
+      navigation_path: "#garden"
+    icon: mdi:flower-tulip-outline
+    color: var(--primary-color)
+    show_name: false
+    triggers_update:
+      - sensor.plant_sensor_1_soil_moisture
+      - sensor.plant_sensor_2_soil_moisture
+      - sensor.plant_sensor_3_soil_moisture
+    custom_fields:
+      badge: |
+        [[[
+          const ids = [
+            'sensor.plant_sensor_1_soil_moisture',
+            'sensor.plant_sensor_2_soil_moisture',
+            'sensor.plant_sensor_3_soil_moisture'
+          ];
+          const low = ids.some(id => {
+            const v = parseFloat((states[id] || {}).state);
+            return !isNaN(v) && v < 20;
+          });
+          if (low) {
+            return '<div style="width: 10px; height: 10px; border-radius: 50%; background: var(--error-color, #f44336); box-shadow: 0 0 3px rgba(0,0,0,0.35);"></div>';
+          }
+          return '';
+        ]]]
+    styles:
+      card:
+        - width: 33px
+        - height: 35px
+        - border-radius: var(--ha-card-border-radius)
+        - box-shadow: none
+        - background: transparent
+        - position: relative
+      icon:
+        - width: 90%
+        - color: var(--primary-text-color)
+      custom_fields:
+        badge:
+          - position: absolute
+          - top: 2px
+          - right: 2px
+          - z-index: 1
+
+  - type: custom:button-card
     visibility:
       - condition: state
         entity: sensor.hp_color_laserjet_mfp_m277dw

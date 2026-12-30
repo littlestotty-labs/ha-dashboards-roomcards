@@ -1,0 +1,238 @@
+# -----------------------------------------------------------
+# bubble_light_v2.yaml
+# The redesigned light card: bubble_base's layout, theming and
+# state_display, plus bubble_light's variables, the light on/off
+# colours, the locked-state tint and padlock icon,
+# tap-to-toggle-with-lock-release, long-press lock toggle, and
+# this popup's slider/motion fields and grid.
+#
+# Not a generic light base: it owns its grid and custom_fields,
+# so a card that wants these colours but a different layout
+# needs its own template.
+#
+# Author: Graham Stott (littlestotty-labs)
+# Version: 0.5
+# -----------------------------------------------------------
+
+bubble_light_v2:
+  template: bubble_base
+  variables:
+    show_state: false
+    name: ""
+    attribute_entity: ""
+    colour: "white"
+    entity_id: ""
+    lock_entity: ""
+    motion_entity: ""
+  # bubble_base reads variables.entity; callers pass entity_id
+  entity: "[[[ return variables.entity_id ]]]"
+  # While locked the icon becomes a padlock (the extra_styles tint below
+  # colour it lightgreen); otherwise it falls back to variables.icon, or
+  # to the entity's own icon when the caller passes none.
+  icon: |
+    [[[
+      if (variables.lock_entity && states[variables.lock_entity]?.state === 'on') {
+        return 'mdi:lock';
+      }
+      return variables.icon;
+    ]]]
+  # Tap: toggle the light, then release the lock — but only when this
+  # tap is the one turning the light off and the lock was on.
+  tap_action:
+    action: multi-actions
+    actions:
+      - action: toggle
+      - action: javascript
+        javascript: |
+          [[[
+            if (entity.state === 'on' && states[variables.lock_entity]?.state === 'on') {
+              helpers.runAction({
+                action: 'perform-action',
+                perform_action: 'input_boolean.turn_off',
+                target: { entity_id: variables.lock_entity },
+              });
+            }
+          ]]]
+  # Long press: toggle the lock. Guarded so a card that passes no
+  # lock_entity cannot fire a service call with an empty target.
+  hold_action:
+    action: javascript
+    javascript: |
+      [[[
+        if (!variables.lock_entity) return;
+        if (!states[variables.lock_entity]) return;
+        helpers.runAction({
+          action: 'perform-action',
+          perform_action: 'input_boolean.toggle',
+          target: { entity_id: variables.lock_entity },
+        });
+      ]]]
+  # States are merged into bubble_base's by id — without the ids these
+  # would be appended and never match, since state_on/state_off come first.
+  state:
+    - id: state_off
+      styles:
+        img_cell:
+          - background: var(--bubble-icon-background-color)
+        icon:
+          - color: var(--bubble-icon-color-off)
+    - id: state_on
+      styles:
+        card:
+          - background: var(--bubble-icon-color-on)
+        img_cell:
+          - box-shadow: >-
+              inset 0px 3px 3px rgba(147, 147, 147, 0.88), inset 0px 1px 3px
+              rgba(207, 207, 207, 0.2)
+          - background: var(--bubble-icon-background-color-on)
+        icon:
+          - color: var(--bubble-icon-color-on)
+  # Only the entries that differ from bubble_base: card, img_cell and
+  # icon are already identical there.
+  styles:
+    grid:
+      - grid-template-areas: |
+          "i n motion"
+          "i slider slider"
+      - grid-template-columns: minmax(0, 3.3fr) minmax(0, 5fr) minmax(0, 1.7fr)       
+      - grid-template-rows: 50% 50%
+    img_cell:
+      - height: 40px
+    name:
+      - padding-top: 0px
+      - color: var(--primary-text)
+  custom_fields:
+    slider:
+      card:
+        type: custom:mushroom-light-card
+        entity: "[[[ return variables.entity_id ]]]"
+        show_color_temp_control: false
+        show_color_control: false
+        use_light_color: false
+        collapsible_controls: false
+        fill_container: false
+        icon: " "
+        primary_info: none
+        secondary_info: none
+        icon_type: none
+        show_state: false
+        show_brightness_control: true
+        card_mod:
+          style:
+            mushroom-light-brightness-control$: |
+              mushroom-slider {
+                --control-height: 7px !important;
+                --main-color: var(--bubble-icon-glow-on) !important;
+                --bg-color: var(--bubble-icon-background-color) !important;
+                /* Off state: mushroom swaps the track to this instead of
+                   --bg-color, so it needs its own override. */
+                --bg-color-inactive: var(--bubble-icon-background-color) !important;
+              }
+            # Pierce two shadow roots (brightness-control, then mushroom-slider)
+            # to reach the fill bar itself. Mushroom sizes it with a fractional
+            # scale3d() transform, which the browser rasterises on its own
+            # layer and lands ~1px down/right of the background track painted
+            # in the parent layer. Sizing it with width instead keeps both
+            # bars untransformed boxes at top:0/left:0 in the same layer, so
+            # the on-colour sits exactly over the background.
+            "mushroom-light-brightness-control$ mushroom-slider$": |
+              .slider .slider-track-active {
+                transform: none !important;
+                width: calc(var(--value, 0) * 100%) !important;
+                transition: width 180ms ease-in-out !important;
+              }
+              .controlled .slider .slider-track-active {
+                transition: none !important;
+              }
+            .: |
+              ha-card {
+                box-shadow: none !important;
+                border-color: transparent;
+                padding: 0px !important;
+                position: relative;
+                height: 7px !important;
+                margin-top: -1px;
+                margin-right: 10px;
+              }
+              mushroom-state-info {
+                position: absolute !important;
+                left: 10px !important;
+                top: 0px !important;
+                z-index: 2 !important;
+                --card-primary-font-size: 10px;
+                pointer-events: none !important;
+              }
+              mushroom-light-brightness-control {
+                position: absolute;
+                left: -1px;
+                right: 5px;
+                border-radius: 0px !important;
+                top: -1px;
+                z-index: 1;
+                width: calc(100% - -2px);
+              }
+    motion:
+      card:
+        type: custom:button-card
+        entity: "[[[ return variables.motion_entity ]]]"
+        show_name: false
+        icon: mdi:motion-sensor
+        extra_styles: |
+          @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+          }
+        styles:
+          card:
+            - background: transparent
+            - border-color: transparent
+            - box-shadow: none
+            - transform-origin: center center
+          icon:
+            - width: 15px
+            - color: >-
+                [[[ 
+                  if (states[variables.motion_entity]?.state === 'on') {
+                    return states[variables.entity_id]?.state === 'on' ? '#ffffff' : 'var(--motion-sensor-on)'
+                  }
+                  return 'grey';
+                ]]]
+            - opacity: >-
+                [[[ 
+                  return states[variables.motion_entity]?.state === 'on' ? '1' : '0.35';
+                ]]]
+            - animation: >-
+                [[[ 
+                  return states[variables.motion_entity]?.state === 'on' ? 'blink 2s infinite ease-in-out' : 'none';
+                ]]]
+        state:
+          - value: 'on'
+            styles:
+              icon:
+                - color: red
+                - opacity: 1
+          - value: 'off'
+            styles:
+              icon:
+                - color: transparent
+                - opacity: 0.35
+  # Locked-state tint. extra_styles (not styles) because state: styles
+  # override top-level styles; it is re-evaluated on every render and the
+  # states[...] access below makes button-card watch the lock entity, so
+  # the tint appears/disappears the moment the boolean flips.
+  # The inset is dialled back while locked so it does not fight the green.
+  # No lock entity, or lock off -> returns '' -> no override at all.
+  extra_styles: |
+    [[[
+      if (!variables.lock_entity) return '';
+      if (states[variables.lock_entity]?.state !== 'on') return '';
+      return `
+        #img-cell {
+          background-color: rgba(0, 255, 0, 0.1) !important;
+          box-shadow: inset 0px 1px 2px rgba(147, 147, 147, 0.4) !important;
+        }
+        #icon {
+          color: lightgreen !important;
+        }
+      `;
+    ]]]

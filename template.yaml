@@ -250,6 +250,41 @@
           off
         {% endif %}
 
+    # Garden popup — next collection per bin, with an ISO date attribute
+    # so the popup list can be sorted earliest-first.
+    - unique_id: general_waste_collection_date
+      name: "General Waste Collection Date"
+      default_entity_id: sensor.general_waste_collection_date
+      icon: mdi:trash-can
+      state: >
+        {{ states('sensor.waste_collection_schedule_general_waste') | replace('on ', '') }}
+      attributes:
+        collection_date: >
+          {% set parts = states('sensor.waste_collection_schedule_general_waste').split(', ')[-1].split('.') %}
+          {{ parts[2] ~ '-' ~ parts[1] ~ '-' ~ parts[0] if parts | count == 3 else '9999-12-31' }}
+
+    - unique_id: recycling_collection_date
+      name: "Recycling Collection Date"
+      default_entity_id: sensor.recycling_collection_date
+      icon: mdi:recycle
+      state: >
+        {{ states('sensor.waste_collection_schedule_recycling') | replace('on ', '') }}
+      attributes:
+        collection_date: >
+          {% set parts = states('sensor.waste_collection_schedule_recycling').split(', ')[-1].split('.') %}
+          {{ parts[2] ~ '-' ~ parts[1] ~ '-' ~ parts[0] if parts | count == 3 else '9999-12-31' }}
+
+    - unique_id: organics_collection_date
+      name: "Organics Collection Date"
+      default_entity_id: sensor.organics_collection_date
+      icon: mdi:leaf
+      state: >
+        {{ states('sensor.waste_collection_schedule_garden_organics') | replace('on ', '') }}
+      attributes:
+        collection_date: >
+          {% set parts = states('sensor.waste_collection_schedule_garden_organics').split(', ')[-1].split('.') %}
+          {{ parts[2] ~ '-' ~ parts[1] ~ '-' ~ parts[0] if parts | count == 3 else '9999-12-31' }}
+
 - binary_sensor:
     - unique_id: landing_motion_combined
       name: "Landing Motion Combined"

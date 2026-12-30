@@ -53,36 +53,242 @@ cards:
   - type: custom:decluttering-card
     template: separator
     variables:
-      - name: Lights
+      - name: Sensors (Plant Moisture)
       - text_colour: var(--room-garden)
       - margin_top: "-5px"
+  # Status chips — plant soil moisture, tappable for sensor history.
+  - type: horizontal-stack
+    cards:
+      - type: custom:button-card
+        entity: sensor.plant_sensor_1_soil_moisture
+        icon: mdi:water-percent
+        show_state: false
+        show_label: false
+        tap_action:
+          action: more-info
+        name: |
+          [[[
+            const v = parseFloat(entity.state).toFixed(0);
+            return `<span style="font-size: 11px; opacity: 0.75;">P1</span> ${v}<span style="font-size: 11px; opacity: 0.75;">%</span>`;
+          ]]]
+        styles:
+          grid:
+            - grid-template-areas: '"i n"'
+            - grid-template-columns: min-content auto
+            # Row hugs the icon+value line; leftover chip height is split
+            # evenly above/below instead of being dumped under the content.
+            - grid-template-rows: min-content
+            - gap: 6px
+            - align-items: center
+            - align-content: center
+            - justify-content: center
+          card:
+            # Fixed height + explicitly sized img_cell: height alone collapses
+            # the icon cell (button-card's default icon is absolutely
+            # positioned), padding alone lets the 1fr row inflate. Both = stable.
+            - height: 34px
+            - padding: 0 12px
+          img_cell:
+            - width: 18px
+            - height: 18px
+            - justify-self: center
+            - align-self: center
+          icon:
+            - width: 16px
+            - height: 16px
+            - position: relative
+            - color: |
+                [[[
+                  const m = parseFloat(entity.state);
+                  if (isNaN(m)) return 'var(--primary-text-color)';
+                  if (m < 20) return 'red';
+                  if (m < 35) return '#f58f01ff';
+                  return 'var(--primary-text-color)';
+                ]]]
+          name:
+            - font-size: 14px
+            - font-weight: 700
+            - color: |
+                [[[
+                  const m = parseFloat(entity.state);
+                  if (isNaN(m)) return 'var(--primary-text-color)';
+                  if (m < 20) return 'red';
+                  if (m < 35) return '#f58f01ff';
+                  return 'var(--primary-text-color)';
+                ]]]
+      - type: custom:button-card
+        entity: sensor.plant_sensor_2_soil_moisture
+        icon: mdi:water-percent
+        show_state: false
+        show_label: false
+        tap_action:
+          action: more-info
+        name: |
+          [[[
+            const v = parseFloat(entity.state).toFixed(0);
+            return `<span style="font-size: 11px; opacity: 0.75;">P2</span> ${v}<span style="font-size: 11px; opacity: 0.75;">%</span>`;
+          ]]]
+        styles:
+          grid:
+            - grid-template-areas: '"i n"'
+            - grid-template-columns: min-content auto
+            # Row hugs the icon+value line; leftover chip height is split
+            # evenly above/below instead of being dumped under the content.
+            - grid-template-rows: min-content
+            - gap: 6px
+            - align-items: center
+            - align-content: center
+            - justify-content: center
+          card:
+            # Fixed height + explicitly sized img_cell: height alone collapses
+            # the icon cell (button-card's default icon is absolutely
+            # positioned), padding alone lets the 1fr row inflate. Both = stable.
+            - height: 34px
+            - padding: 0 12px
+          img_cell:
+            - width: 18px
+            - height: 18px
+            - justify-self: center
+            - align-self: center
+          icon:
+            - width: 16px
+            - height: 16px
+            - position: relative
+            - color: |
+                [[[
+                  const m = parseFloat(entity.state);
+                  if (isNaN(m)) return 'var(--primary-text-color)';
+                  if (m < 20) return 'red';
+                  if (m < 35) return '#f58f01ff';
+                  return 'var(--primary-text-color)';
+                ]]]
+          name:
+            - font-size: 14px
+            - font-weight: 700
+            - color: |
+                [[[
+                  const m = parseFloat(entity.state);
+                  if (isNaN(m)) return 'var(--primary-text-color)';
+                  if (m < 20) return 'red';
+                  if (m < 35) return '#f58f01ff';
+                  return 'var(--primary-text-color)';
+                ]]]
+      - type: custom:button-card
+        entity: sensor.plant_sensor_3_soil_moisture
+        icon: mdi:water-percent
+        show_state: false
+        show_label: false
+        tap_action:
+          action: more-info
+        name: |
+          [[[
+            const v = parseFloat(entity.state).toFixed(0);
+            return `<span style="font-size: 11px; opacity: 0.75;">P3</span> ${v}<span style="font-size: 11px; opacity: 0.75;">%</span>`;
+          ]]]
+        styles:
+          grid:
+            - grid-template-areas: '"i n"'
+            - grid-template-columns: min-content auto
+            # Row hugs the icon+value line; leftover chip height is split
+            # evenly above/below instead of being dumped under the content.
+            - grid-template-rows: min-content
+            - gap: 6px
+            - align-items: center
+            - align-content: center
+            - justify-content: center
+          card:
+            # Fixed height + explicitly sized img_cell: height alone collapses
+            # the icon cell (button-card's default icon is absolutely
+            # positioned), padding alone lets the 1fr row inflate. Both = stable.
+            - height: 34px
+            - padding: 0 12px
+          img_cell:
+            - width: 18px
+            - height: 18px
+            - justify-self: center
+            - align-self: center
+          icon:
+            - width: 16px
+            - height: 16px
+            - position: relative
+            - color: |
+                [[[
+                  const m = parseFloat(entity.state);
+                  if (isNaN(m)) return 'var(--primary-text-color)';
+                  if (m < 20) return 'red';
+                  if (m < 35) return '#f58f01ff';
+                  return 'var(--primary-text-color)';
+                ]]]
+          name:
+            - font-size: 14px
+            - font-weight: 700
+            - color: |
+                [[[
+                  const m = parseFloat(entity.state);
+                  if (isNaN(m)) return 'var(--primary-text-color)';
+                  if (m < 20) return 'red';
+                  if (m < 35) return '#f58f01ff';
+                  return 'var(--primary-text-color)';
+                ]]]
 
-  - type: custom:button-card
-    template: bubble_light
+  # Breathing room between the status line and the first control row.
+  - type: custom:gap-card
+    height: 40px
+  - type: custom:decluttering-card
+    template: separator
     variables:
-      entity_id: light.0xb40ecfd1a09f0000
-      name: Outside G10 Lamp 1
-      icon: mdi:outdoor-lamp
-      lock_entity: input_boolean.outdoorlightlock_switch
-      motion_entity: binary_sensor.hue_outdoor_motion_sensor_1_motion
+      - name: Lights
+      - text_colour: var(--room-garden)
 
-  - type: custom:button-card
-    template: bubble_light
-    variables:
-      entity_id: light.0xb40ecfd2d0440000
-      name: Outside G10 Lamp 2
-      icon: mdi:outdoor-lamp
-      lock_entity: input_boolean.outdoorlightlock_switch
-      motion_entity: binary_sensor.hue_outdoor_motion_sensor_1_motion
+  - type: horizontal-stack
+    cards:
 
-  - type: custom:button-card
-    template: bubble_light
-    variables:
-      entity_id: light.front_garden_light
-      name: Outside Porch Light
-      icon: mdi:outdoor-lamp
-      lock_entity: input_boolean.outdoorlightlock_switch
-      motion_entity: binary_sensor.hue_outdoor_motion_sensor_1_motion
+      - type: custom:button-card
+        template: bubble_light_v2
+        section_mode: true
+        show_state: false
+        variables:
+          entity_id: light.outside_front
+          name: All Lights
+          icon: phu:stage-spot-light
+          lock_entity: input_boolean.outdoorlightlock_switch
+          motion_entity: binary_sensor.hue_outdoor_motion_sensor_1_motion
+
+      - type: custom:button-card
+        template: bubble_light_v2
+        section_mode: true
+        show_state: false
+        variables:
+          entity_id: light.front_garden_light
+          name: Porch Light
+          icon: mdi:outdoor-lamp
+          lock_entity: input_boolean.outdoorlightlock_switch
+          motion_entity: binary_sensor.hue_outdoor_motion_sensor_1_motion
+
+  - type: horizontal-stack
+    cards:
+
+      - type: custom:button-card
+        template: bubble_light_v2
+        section_mode: true
+        show_state: false
+        variables:
+          entity_id: light.0xb40ecfd1a09f0000
+          name: Spotlight 1
+          icon: mdi:spotlight-beam
+          lock_entity: input_boolean.outdoorlightlock_switch
+          motion_entity: binary_sensor.hue_outdoor_motion_sensor_1_motion
+
+      - type: custom:button-card
+        template: bubble_light_v2
+        section_mode: true
+        show_state: false
+        variables:
+          entity_id: light.0xb40ecfd2d0440000
+          name: Spotlight 2
+          icon: mdi:spotlight-beam
+          lock_entity: input_boolean.outdoorlightlock_switch
+          motion_entity: binary_sensor.hue_outdoor_motion_sensor_1_motion
 
   - type: custom:gap-card
     height: 40px
@@ -91,7 +297,6 @@ cards:
     variables:
       - name: Switches
       - text_colour: var(--room-garden)
-      - margin_top: "-5px"
 
   - type: horizontal-stack
     cards:
@@ -102,135 +307,118 @@ cards:
         icon: mdi:water-pump
       - type: custom:bubble-card
         card_type: empty-column
-  - type: custom:gap-card
-    height: 12px
 
-  - type: custom:button-card
-    color_type: blank
-    name: "Waste Collection Schedule"
-    show_name: true
-    styles:
-      card:
-        - background: transparent
-        - box-shadow: none
-        - border: none
-        - padding: 0px
-        - margin-top: 10px
-      name:
-        - justify-self: start
-        - font-size: 14px
-        - font-weight: bold
-        - color: var(--room-garden)
-  - type: vertical-stack
-    cards:
-      - type: custom:button-card
-        entity: sensor.waste_collection_schedule_general_waste
-        name: General Waste
-        show_name: true
-        show_state: true
-        show_icon: false
-        styles:
-          img_cell:
-            - padding: -5px
-          entity_picture:
-            - padding: 0px
-            - size: 200%
-          card:
-            - background-image: |
-                [[[ 
-                  var images = 'red_general_waste'; 
-                  return 'url(/local/icons/wastebins/'+images+'.png)'
-                ]]]
-            - background-repeat: no-repeat
-            - background-size: 15%
-            - background-position-x: 3px
-            - background-position-y: center
-            - background-origin: border-box
-            - padding-left: 80px
-            - padding-right: 20px
-            - padding-top: 20px
-            - padding-bottom: 0px
-            - height: 70px
-          name:
-            - justify-self: start
-            - font-size: 13px
-            - font-weight: 500
-          state:
-            - justify-self: end
-            - font-size: 13px
-            - font-weight: 500
-            - color: var(--secondary-text-color)
-      - type: custom:button-card
-        entity: sensor.waste_collection_schedule_recycling
-        name: Recycling
-        show_name: true
-        show_state: true
-        show_icon: false
-        styles:
-          img_cell:
-            - padding: -5px
-          entity_picture:
-            - padding: 0px
-            - size: 200%
-          card:
-            - background-image: |
-                [[[ 
-                  var images = 'recycling'; 
-                  return 'url(/local/icons/wastebins/'+images+'.png)'
-                ]]]
-            - background-repeat: no-repeat
-            - background-size: 15%
-            - background-position-x: 3px
-            - background-position-y: center
-            - background-origin: border-box
-            - padding-left: 80px
-            - padding-right: 20px
-            - padding-top: 20px
-            - padding-bottom: 0px
-            - height: 70px
-          name:
-            - justify-self: start
-            - font-size: 13px
-            - font-weight: 500
-          state:
-            - justify-self: end
-            - font-size: 13px
-            - font-weight: 500
-            - color: var(--secondary-text-color)
-      - type: custom:button-card
-        entity: sensor.waste_collection_schedule_garden_organics
-        name: Organics
-        show_name: true
-        show_state: true
-        show_icon: false
-        styles:
-          img_cell:
-            - padding: -5px
-          entity_picture:
-            - padding: 0px
-            - size: 200%
-          card:
-            - background-image: |
-                [[[ 
-                  var images = 'organics'; 
-                  return 'url(/local/icons/wastebins/'+images+'.png)'
-                ]]]
-            - background-repeat: no-repeat
-            - background-size: 15%
-            - background-position-x: 3px
-            - background-position-y: center
-            - background-origin: border-box
-            - padding-left: 80px
-            - padding-right: 20px
-            - padding-top: 20px
-            - padding-bottom: 0px
-            - height: 70px
-          name:
-            - justify-self: start
-            - font-size: 13px
-            - font-weight: 500
-          state:
-            - justify-self: end
-            - font-size: 13px
-            - font-weight: 500
-            - color: var(--secondary-text-color)
+  - type: custom:gap-card
+    height: 20px
+
+  - type: custom:decluttering-card
+    template: separator
+    variables:
+      - name: Waste Collection Schedule
+      - text_colour: var(--room-garden)
+
+
+  - type: custom:auto-entities
+    card:
+      type: entities
+      card_mod:
+        style: |
+          ha-card {
+            margin-top: 0px !important;
+            padding-left: 0px !important;
+            margin-left: 0px !important;
+            background-color: var(--card-background-color);
+          }
+    filter:
+      include:
+        - entity_id: sensor.general_waste_collection_date
+          options:
+            type: custom:template-entity-row
+            name: "General Waste"
+            image: /local/icons/wastebins/red_general_waste.png
+            card_mod:
+              style: |
+                :host {
+                  font-size: 15px;
+                  color: var(--primary-color);
+                }
+                div#wrapper {
+                  min-height: 15px;
+                  height: 12px;
+                  margin-bottom: -1px !important;
+                  margin-left: -12px !important;
+                  margin-top: -1px !important;
+                  padding-bottom: -2px !important;
+                  padding-top: -2px !important;
+                }
+                state-badge {
+                  flex: 0 0 24px !important;
+                  width: 24px !important;
+                  height: 24px !important;
+                  background-size: contain !important;
+                  background-position: center !important;
+                  background-repeat: no-repeat !important;
+                  border-radius: 4px !important;
+                }
+        - entity_id: sensor.recycling_collection_date
+          options:
+            type: custom:template-entity-row
+            name: "Recycling"
+            image: /local/icons/wastebins/recycling.png
+            card_mod:
+              style: |
+                :host {
+                  font-size: 15px;
+                  color: var(--primary-color);
+                }
+                div#wrapper {
+                  min-height: 15px;
+                  height: 12px;
+                  margin-bottom: -1px !important;
+                  margin-left: -12px !important;
+                  margin-top: -1px !important;
+                  padding-bottom: -2px !important;
+                  padding-top: -2px !important;
+                }
+                state-badge {
+                  flex: 0 0 24px !important;
+                  width: 24px !important;
+                  height: 24px !important;
+                  background-size: contain !important;
+                  background-position: center !important;
+                  background-repeat: no-repeat !important;
+                  border-radius: 4px !important;
+                }
+        - entity_id: sensor.organics_collection_date
+          options:
+            type: custom:template-entity-row
+            name: "Organics"
+            image: /local/icons/wastebins/organics.png
+            card_mod:
+              style: |
+                :host {
+                  font-size: 15px;
+                  color: var(--primary-color);
+                }
+                div#wrapper {
+                  min-height: 15px;
+                  height: 12px;
+                  margin-bottom: -1px !important;
+                  margin-left: -12px !important;
+                  margin-top: -1px !important;
+                  padding-bottom: -2px !important;
+                  padding-top: -2px !important;
+                }
+                state-badge {
+                  flex: 0 0 24px !important;
+                  width: 24px !important;
+                  height: 24px !important;
+                  background-size: contain !important;
+                  background-position: center !important;
+                  background-repeat: no-repeat !important;
+                  border-radius: 4px !important;
+                }
+    sort:
+      method: attribute
+      attribute: collection_date
+      ignore_case: true

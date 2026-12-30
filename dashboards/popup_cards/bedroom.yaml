@@ -121,7 +121,8 @@ cards:
     variables:
       - name: Sensors (Temp/Humidity/Air Quality)
       - text_colour: var(--room-bedroom)
-      - margin_top: "-5px"
+      - separator_width: 100%
+      
   # Status chips — heat + humidity + air quality, tappable for sensor history.
   - type: horizontal-stack
     cards:
@@ -300,8 +301,6 @@ cards:
                   if (pm >= 10) return '#c74b4b';
                   return 'var(--primary-text-color)';
                 ]]]
-      - type: custom:gap-card
-        height: 30px
  # Breathing room between the status line and the first control row.
   - type: custom:gap-card
     height: 40px
@@ -310,7 +309,7 @@ cards:
     variables:
       - name: Switches
       - text_colour: var(--room-bedroom)
-      - margin_top: "-5px"
+      
   - type: horizontal-stack
     cards:
       - type: custom:button-card
@@ -342,7 +341,7 @@ cards:
     variables:
       - name: Air Purifier
       - text_colour: var(--room-bedroom)
-      - margin_top: "-5px"
+      
   - type: horizontal-stack
     cards:
       - type: custom:bubble-card
@@ -432,7 +431,7 @@ cards:
     variables:
       - name: Air Conditioner
       - text_colour: var(--room-bedroom)
-      - margin_top: "-5px"
+     
   - type: horizontal-stack
     cards:
       - type: custom:button-card
@@ -477,7 +476,7 @@ cards:
     variables:
       - name: ''
       - text_colour: var(--room-bedroom)
-      - margin_top: "-5px"
+     
 
 
   ### Blanket - Dawn - Off state

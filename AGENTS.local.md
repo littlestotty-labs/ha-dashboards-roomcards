@@ -87,3 +87,18 @@ internal nodes is written to `node_red_lights_sub_flow.json`, so `TV Bring-up`
 (and any future subflow) is already covered — that file name is historical.
 Subflow instances export with their tab's file (the two TV Bring-up instances
 live in `node_red_lounge_flow.json`).
+
+### YAML dashboard edits need a touch of ui-lovelace.yaml to reload
+
+This HA build has no `lovelace.reload_lovelace` service; `lovelace.reload_resources`
+only reloads JS/CSS resources, not dashboard config. A YAML dashboard config is
+re-read from disk only when the **top-level** file's mtime changes, so editing an
+included file under `dashboards/**` (e.g. `home_cards/*.yaml`, `popup_cards/*.yaml`)
+has no effect until `dashboards/ui-lovelace.yaml` is touched:
+
+```
+touch /homeassistant/dashboards/ui-lovelace.yaml
+```
+
+Content is unchanged by the touch; it is purely the reload trigger. A full HA
+restart also works but is unnecessary.

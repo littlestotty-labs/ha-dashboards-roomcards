@@ -177,32 +177,34 @@ cards:
                 ]]]
       - type: custom:gap-card
         height: 30px
-      - type: custom:gap-card
-        height: 30px
+
   - type: custom:decluttering-card
     template: separator
     variables:
       - name: Lights
       - text_colour: var(--room-office)
-      - margin_top: "-5px"
 
-  - type: custom:button-card
-    template: bubble_light
-    variables:
-      entity_id: light.office_light
-      lock_entity: input_boolean.officelightlock_switch
-      motion_entity: binary_sensor.0xa4c1380ce7f7b699_occupancy
-      icon: mdi:chair-rolling
-      name: Office Light
+  - type: horizontal-stack
+    cards:
+ 
+      - type: custom:button-card
+        template: bubble_light_v2
+        section_mode: true
+        show_state: false
+        variables:
+          entity_id: light.office_light
+          name: Office
+          icon: mdi:chair-rolling 
+          lock_entity: input_boolean.officelightlock_switch
+          motion_entity: binary_sensor.0xa4c1380ce7f7b699_occupancy
+      - type: custom:gap-card
+        height: 40px
 
-  - type: custom:gap-card
-    height: 40px
   - type: custom:decluttering-card
     template: separator
     variables:
       - name: WFH Status
       - text_colour: var(--room-office)
-      - margin_top: "-5px"
     
   - type: horizontal-stack
     cards:
@@ -224,7 +226,6 @@ cards:
     variables:
       - name: Switches
       - text_colour: var(--room-office)
-      - margin_top: "-5px"
 
   - type: horizontal-stack
     cards:
@@ -303,5 +304,4 @@ cards:
     variables:
       - name: ""
       - text_colour: var(--room-office)
-      - margin_top: "-5px"
   - !include ../includes/printer_ink.yaml

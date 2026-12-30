@@ -1,3 +1,28 @@
+## [2.11.0] - 2026-12-30
+
+### Added
+- New `bubble_light_v2` button-card template (`dashboards/button_templates/bubble_light_v2.yaml`), layered on `bubble_base`: light on/off colours, a green locked-state tint with an `mdi:lock` padlock, a tap that toggles the light then releases its lock when turning it off, a guarded long-press that toggles the lock, and the two-row grid carrying the mushroom brightness slider and motion dot — a card is now just `type` / `template` / `section_mode` / `name` / `variables`
+- All 17 light cards migrated onto it — 11 in House Lights, 4 in Garden, 1 in Lounge, 1 in Office — each regrouped into `horizontal-stack` rows with `show_state: false`
+- Garden popup: "Sensors (Plant Moisture)" section with P1/P2/P3 soil-moisture chips (tappable for history), amber below 35% and red below 20%
+- Garden popup: "Waste Collection Schedule" auto-entities list of General/Recycling/Organics sorted earliest-first, fed by three new template sensors in `template.yaml` (`general_waste_collection_date`, `recycling_collection_date`, `organics_collection_date`) that expose an ISO `collection_date` attribute so the list can sort
+- Toolbar: Garden button (`mdi:flower-tulip-outline`, navigates to `#garden`) with a red badge dot while any plant sensor is below 20%
+- Lounge popup: temp/humidity status chips, and the Lounge home room card now shows temperature/humidity emoji beside its name with colour-thresholded values in its label
+- `motion-sensor-on` theme variable in both themes
+
+### Changed
+- Slider fill now overlays the background track exactly: mushroom sized it with a fractional `scale3d()` transform that the browser rasterises onto its own layer ~1px down and right of the track, so it is sized with `width: calc(var(--value, 0) * 100%)` instead, reached through a double card_mod shadow pierce into `mushroom-slider`
+- Slider off-state track recoloured via `--bg-color-inactive` — mushroom switches to that variable when a light is off, so the existing `--bg-color` override never applied to it
+- Smooth state transitions: `bubble_base` card/img_cell/icon at 0.5s, `room_button` and `scene` at 1s
+- Dark theme darkened (`primary-background-color`, `card-background-color`, `selected-color`, `popup-header-background`) with `bubble-icon-glow-on` brightened to `rgb(81, 177, 255)`; light theme `bubble-icon-background-color` retuned to `rgb(220, 218, 218)`
+- Battery popup rows read their name from the state's `friendly_name`, because HA's `formatEntityName()` ignores `customize.yaml` names for entities with unique IDs
+- Separator spacing: shared `separator` decluttering template `margin_top` -10px → 8px, and the per-popup `margin_top: "-5px"` overrides dropped across Bedroom, Office, Lounge and Lights (some replaced with `separator_width: 100%`); redundant 30px gap cards removed from Bedroom and Office
+- Light cards renamed and re-iconed (Spotlight 1/2, Porch Light, Loo, Foyer, Office)
+- `AGENTS.local.md` documents that editing anything under `dashboards/**` requires `touch dashboards/ui-lovelace.yaml` to reload — this build has no `lovelace.reload_lovelace` service
+
+### Removed
+- `dashboards/button_templates/bubble_light.yaml`, superseded by `bubble_light_v2`; no references remain
+- `light_row_v2` decluttering template (~175 lines) from `dashboards/includes/decluttering.yaml`
+
 ## [2.10.0] - 2026-12-15
 
 ### Added

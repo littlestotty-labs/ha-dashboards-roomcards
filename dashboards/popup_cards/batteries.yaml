@@ -92,6 +92,10 @@ cards:
                 entity: this.entity_id
                 show_icon: false
                 show_state: true
+                # HA's formatEntityName() ignores customize.yaml friendly names for
+                # entities with unique IDs, so the popup rows must take the name
+                # from the state's friendly_name. Don't remove this template.
+                name: "[[[ return hass.states[entity.entity_id]?.attributes?.friendly_name || entity.entity_id ]]]"
                 custom_fields:
                   bar: |
                     [[[
