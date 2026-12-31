@@ -35,24 +35,6 @@ script_tap:
         entity_id: switch.tap_water_switch
   mode: single
 
-speed_test:
-  sequence:
-    - condition: not
-      conditions:
-        - condition: state
-          entity_id: sensor.speedtest_download
-          state: unavailable
-    - service: homeassistant.reload_config_entry
-      data:
-        entity_id: sensor.speedtest_download
-    - delay:
-        hours: 0
-        minutes: 0
-        seconds: 20
-        milliseconds: 0
-  alias: Speedtest update
-  mode: single
-
 dishwasher_start:
   alias: "Dishwasher: Start with selected program and options"
   description: >-

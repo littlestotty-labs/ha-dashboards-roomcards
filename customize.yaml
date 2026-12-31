@@ -24,12 +24,6 @@ sensor.loungemotion_purple2_battery:
   friendly_name: Lounge Motion
 sensor.luxsensor_battery:
   friendly_name: Lux Outdoor
-sensor.piryun_dong_chuan_gan_qi_2_battery:
-  friendly_name: PIR运动传感器 2
-sensor.piryun_dong_chuan_gan_qi_3_battery:
-  friendly_name: PIR运动传感器 3
-sensor.piryun_dong_chuan_gan_qi_battery:
-  friendly_name: PIR运动传感器 4
 sensor.stairs_motion_battery:
   friendly_name: Stairs Motion
 sensor.tap_battery:

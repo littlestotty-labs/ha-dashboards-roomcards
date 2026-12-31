@@ -135,3 +135,13 @@ The active theme is server-side profile state (frontend user-data key
 switch in a fresh browser session, and restores the original value in a
 `finally` block. If a run is hard-killed mid-way, re-run once or set the
 theme back in the profile UI.
+
+### Safe-write tool: .opencode-safe-write-backups/ must hold only its own files
+
+`write_config_safe` and `patch_config_safe` keep their recovery copies and
+transaction journals in `/homeassistant/.opencode-safe-write-backups/`, and they
+fail with `backup_or_journal_failed` if any other file is present in that
+directory (observed 2026-12-31 when a manual tarball backup was stored there;
+the write succeeded again once the file was moved out). Never put backups or
+any foreign file in that directory — store manual backups elsewhere, such as
+`/tmp/opencode/`.

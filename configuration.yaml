@@ -272,7 +272,7 @@ input_boolean:
     icon: mdi:string-lights
   reading_switch:
     name: Music
-    icon: mdi:Music
+    icon: mdi:music
   wii_switch:
     name: Wii
     icon: mdi:nintendo-wii
@@ -297,7 +297,7 @@ input_boolean:
   police_lights:
     name: Police Lights
     initial: off
-    icon: mdi:police-car
+    icon: mdi:car-emergency
   spoti_switch:
     name: spoti
     initial: off

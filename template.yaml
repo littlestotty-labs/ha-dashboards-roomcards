@@ -51,8 +51,8 @@
       name: Green Plug Power
       default_entity_id: sensor.plug_green_power
       state: >
-        {% set p = states('sensor.green_plug_power') %}
-        {{ p if p is number else none }}
+        {% set p = states('sensor.plug_green_power') %}
+        {{ p if is_number(p) else none }}
       unit_of_measurement: W
       device_class: power
 
@@ -67,17 +67,8 @@
       name: yellow_2 Plug Power
       default_entity_id: sensor.plug_yellow_2_power
       state: >
-        {% set p = states('sensor.yellow_2_power') %}
-        {{ p if p is number else none }}
-      unit_of_measurement: W
-      device_class: power
-
-    - unique_id: plug_peach_2_power
-      name: peach_2 Plug Power
-      default_entity_id: sensor.plug_peach_2_power
-      state: >
-        {% set p = states('sensor.peach_2_power') %}
-        {{ p if p is number else none }}
+        {% set p = states('sensor.plug_yellow_power') %}
+        {{ p if is_number(p) else none }}
       unit_of_measurement: W
       device_class: power
 
