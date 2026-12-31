@@ -18,17 +18,17 @@ This repository contains my personal configuration for Home Assistant, focused o
 
 ### 🌙 Dark Theme
 
-| | | | |
-|:-------------------------:|:-------------------------:|:-------------------------:|:-------------------------:|
-| [![Bedroom](./screenshots/bedroom_dark.png)](./screenshots/bedroom_dark.png) | [![Kitchen](./screenshots/kitchen_dark.png)](./screenshots/kitchen_dark.png) | [![Garden](./screenshots/garden_dark.png)](./screenshots/garden_dark.png) | [![Lounge](./screenshots/lounge_dark.png)](./screenshots/lounge_dark.png) |
-| [![Office](./screenshots/office_dark.png)](./screenshots/office_dark.png) | [![Lights](./screenshots/lights_dark.png)](./screenshots/lights_dark.png) | [![Batteries](./screenshots/batteries_dark.png)](./screenshots/batteries_dark.png) | [![Storage](./screenshots/storage_dark.png)](./screenshots/storage_dark.png) |
+| | | | | |
+|:-------------------------:|:-------------------------:|:-------------------------:|:-------------------------:|:-------------------------:|
+| [![Bedroom](./screenshots/bedroom_dark.png)](./screenshots/bedroom_dark.png) | [![Kitchen](./screenshots/kitchen_dark.png)](./screenshots/kitchen_dark.png) | [![Garden](./screenshots/garden_dark.png)](./screenshots/garden_dark.png) | [![Lounge](./screenshots/lounge_dark.png)](./screenshots/lounge_dark.png) | [![Office](./screenshots/office_dark.png)](./screenshots/office_dark.png) |
+| [![Lights](./screenshots/lights_dark.png)](./screenshots/lights_dark.png) | [![Batteries](./screenshots/batteries_dark.png)](./screenshots/batteries_dark.png) | [![Tech](./screenshots/tech_dark.png)](./screenshots/tech_dark.png) | [![Petrol](./screenshots/petrol_dark.png)](./screenshots/petrol_dark.png) | [![Printers](./screenshots/printers_dark.png)](./screenshots/printers_dark.png) |
 ---
 ### ☀️ Light Theme
 
-| | | | |
-|:-------------------------:|:-------------------------:|:-------------------------:|:-------------------------:|
-| [![Bedroom](./screenshots/bedroom_light.png)](./screenshots/bedroom_light.png) | [![Kitchen](./screenshots/kitchen_light.png)](./screenshots/kitchen_light.png) | [![Garden](./screenshots/garden_light.png)](./screenshots/garden_light.png) | [![Lounge](./screenshots/lounge_light.png)](./screenshots/lounge_light.png) |
-| [![Office](./screenshots/office_light.png)](./screenshots/office_light.png) | [![Lights](./screenshots/lights_light.png)](./screenshots/lights_light.png) | [![Batteries](./screenshots/batteries_light.png)](./screenshots/batteries_light.png) | [![Storage](./screenshots/storage_light.png)](./screenshots/storage_light.png) |
+| | | | | |
+|:-------------------------:|:-------------------------:|:-------------------------:|:-------------------------:|:-------------------------:|
+| [![Bedroom](./screenshots/bedroom_light.png)](./screenshots/bedroom_light.png) | [![Kitchen](./screenshots/kitchen_light.png)](./screenshots/kitchen_light.png) | [![Garden](./screenshots/garden_light.png)](./screenshots/garden_light.png) | [![Lounge](./screenshots/lounge_light.png)](./screenshots/lounge_light.png) | [![Office](./screenshots/office_light.png)](./screenshots/office_light.png) |
+| [![Lights](./screenshots/lights_light.png)](./screenshots/lights_light.png) | [![Batteries](./screenshots/batteries_light.png)](./screenshots/batteries_light.png) | [![Tech](./screenshots/tech_light.png)](./screenshots/tech_light.png) | [![Petrol](./screenshots/petrol_light.png)](./screenshots/petrol_light.png) | [![Printers](./screenshots/printers_light.png)](./screenshots/printers_light.png) |
 
 
 
@@ -85,7 +85,9 @@ This repository contains my personal configuration for Home Assistant, focused o
     office_light.png
     lights_light.png
     batteries_light.png
-    storage_light.png
+    tech_light.png
+    petrol_light.png
+    printers_light.png
     home_dark.png
     bedroom_dark.png
     kitchen_dark.png
@@ -94,7 +96,9 @@ This repository contains my personal configuration for Home Assistant, focused o
     office_dark.png
     lights_dark.png
     batteries_dark.png
-    storage_dark.png
+    tech_dark.png
+    petrol_dark.png
+    printers_dark.png
   /themes
     dark_theme.yaml
     light_theme.yaml
