@@ -1,47 +1,43 @@
 - id: '1726401543952'
-  alias: WFH Today
-  description: ''
+  alias: Update WFH and Office Status
+  description: Sets WFH boolean and Office Status text when calendar message changes
   triggers:
-  - at: 03:10:00
-    trigger: time
-  condition: []
-  action:
-  - choose:
-    - conditions:
-      - condition: template
-        value_template: '{{ ''Wfh'' in states.calendar.workingfromhome.attributes.message
-          }}'
-      sequence:
-      - action: input_boolean.turn_on
-        metadata: {}
-        data: {}
-        target:
-          entity_id: input_boolean.wfh_today
-    - conditions:
-      - condition: template
-        value_template: '{{ ''Wfh'' not in states.calendar.workingfromhome.attributes.message
-          }}'
-      sequence:
-      - action: input_boolean.turn_off
-        metadata: {}
-        data: {}
-        target:
-          entity_id: input_boolean.wfh_today
-  mode: single
-- id: '1763868085531'
-  alias: Set Office Status
-  description: ''
-  triggers:
-  - at: 03:11:00
-    trigger: time
+    - trigger: state
+      entity_id: calendar.workingfromhome
+      attribute: message
+  conditions:
+    - condition: template
+      value_template: "{{ trigger.to_state.attributes.message not in [none, 'unavailable', 'unknown'] }}"
   actions:
-  - action: input_text.set_value
-    target:
-      entity_id: input_text.office_status
-    data:
-      value: '{{ ''Home Based'' if states.calendar.workingfromhome.attributes.message
-        == ''Wfh'' else (''City Based'' if states.calendar.workingfromhome.attributes.message
-        == ''Cbd'' else states.calendar.workingfromhome.attributes.message) }}'
+    # 1. Toggle the WFH boolean (case-insensitive)
+    - choose:
+        - conditions:
+            - condition: template
+              value_template: "{{ 'wfh' in (state_attr('calendar.workingfromhome', 'message') | default('', true) | lower) }}"
+          sequence:
+            - action: input_boolean.turn_on
+              target:
+                entity_id: input_boolean.wfh_today
+      default:
+        - action: input_boolean.turn_off
+          target:
+            entity_id: input_boolean.wfh_today
+
+    # 2. Set the Office Status text (case-insensitive match, preserves original case in 'else')
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.office_status
+      data:
+        value: >
+          {% set msg = state_attr('calendar.workingfromhome', 'message') | default('', true) %}
+          {% set msg_lower = msg | lower %}
+          {% if msg_lower == 'wfh' %}
+            Home Based
+          {% elif msg_lower == 'cbd' %}
+            City Based
+          {% else %}
+            {{ msg }}
+          {% endif %}
   mode: single
 - id: '1764763200001'
   alias: Police Lights Effect

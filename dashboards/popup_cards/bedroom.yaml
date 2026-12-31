@@ -121,7 +121,8 @@ cards:
     variables:
       - name: Sensors (Temp/Humidity/Air Quality)
       - text_colour: var(--room-bedroom)
-      - margin_top: "-5px"
+      - separator_width: 100%
+      
   # Status chips — heat + humidity + air quality, tappable for sensor history.
   - type: horizontal-stack
     cards:
@@ -155,9 +156,9 @@ cards:
             - height: 34px
             - padding: 0 12px
 #            - border: 1px solid color-mix(in srgb, var(--room-bedroom) 30%, transparent)
-            - box-shadow: none
+#            - box-shadow: none
 #            - border-radius: var(--ha-card-border-radius)
-            - background: color-mix(in srgb, var(--room-bedroom) 10%, transparent)
+#            - background: color-mix(in srgb, var(--room-bedroom) 10%, transparent)
           img_cell:
             - width: 18px
             - height: 18px
@@ -216,9 +217,9 @@ cards:
             - height: 34px
             - padding: 0 12px
 #            - border: 1px solid color-mix(in srgb, var(--room-bedroom) 30%, transparent)
-            - box-shadow: none
+#            - box-shadow: none
 #            - border-radius: var(--ha-card-border-radius)
-            - background: color-mix(in srgb, var(--room-bedroom) 10%, transparent)
+ #           - background: color-mix(in srgb, var(--room-bedroom) 10%, transparent)
           img_cell:
             - width: 18px
             - height: 18px
@@ -271,9 +272,9 @@ cards:
             - height: 34px
             - padding: 0 12px
 #            - border: 1px solid color-mix(in srgb, var(--room-bedroom) 30%, transparent)
-            - box-shadow: none
+#            - box-shadow: none
 #            - border-radius: var(--ha-card-border-radius)
-            - background: color-mix(in srgb, var(--room-bedroom) 10%, transparent)
+#            - background: color-mix(in srgb, var(--room-bedroom) 10%, transparent)
           img_cell:
             - width: 18px
             - height: 18px
@@ -300,7 +301,7 @@ cards:
                   if (pm >= 10) return '#c74b4b';
                   return 'var(--primary-text-color)';
                 ]]]
-  # Breathing room between the status line and the first control row.
+ # Breathing room between the status line and the first control row.
   - type: custom:gap-card
     height: 40px
   - type: custom:decluttering-card
@@ -308,7 +309,7 @@ cards:
     variables:
       - name: Switches
       - text_colour: var(--room-bedroom)
-      - margin_top: "-5px"
+      
   - type: horizontal-stack
     cards:
       - type: custom:button-card
@@ -340,7 +341,7 @@ cards:
     variables:
       - name: Air Purifier
       - text_colour: var(--room-bedroom)
-      - margin_top: "-5px"
+      
   - type: horizontal-stack
     cards:
       - type: custom:bubble-card
@@ -430,7 +431,7 @@ cards:
     variables:
       - name: Air Conditioner
       - text_colour: var(--room-bedroom)
-      - margin_top: "-5px"
+     
   - type: horizontal-stack
     cards:
       - type: custom:button-card
@@ -475,7 +476,7 @@ cards:
     variables:
       - name: ''
       - text_colour: var(--room-bedroom)
-      - margin_top: "-5px"
+     
 
 
   ### Blanket - Dawn - Off state

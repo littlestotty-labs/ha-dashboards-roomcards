@@ -47,7 +47,141 @@ sub_button:
   bottom: []
 slider_fill_orientation: left
 slider_value_position: right
-cards:
+cards:  
+  - type: custom:gap-card
+    height: 40px
+  - type: custom:decluttering-card
+    template: separator
+    variables:
+      - name: Sensors (Temp/Humidity)
+      - text_colour: var(--room-lounge)
+      
+  # Status chips — heat + humidity, tappable for sensor history.
+  - type: horizontal-stack
+    cards:
+      - type: custom:button-card
+        entity: sensor.plant_sensor_1_temperature
+        icon: mdi:thermometer
+        show_state: false
+        show_label: false
+        tap_action:
+          action: more-info
+        name: |
+          [[[
+            const v = parseFloat(entity.state).toFixed(1);
+            return `${v}<span style="font-size: 11px; opacity: 0.75;">°C</span>`;
+          ]]]
+        styles:
+          grid:
+            - grid-template-areas: '"i n"'
+            - grid-template-columns: min-content auto
+            # Row hugs the icon+value line; leftover chip height is split
+            # evenly above/below instead of being dumped under the content.
+            - grid-template-rows: min-content
+            - gap: 6px
+            - align-items: center
+            - align-content: center
+            - justify-content: center
+          card:
+            # Fixed height + explicitly sized img_cell: height alone collapses
+            # the icon cell (button-card's default icon is absolutely
+            # positioned), padding alone lets the 1fr row inflate. Both = stable.
+            - height: 34px
+            - padding: 0 12px
+#            - border: 1px solid color-mix(in srgb, var(--room-bedroom) 30%, transparent)
+#            - box-shadow: none
+#            - border-radius: var(--ha-card-border-radius)
+#            - background: color-mix(in srgb, var(--room-bedroom) 10%, transparent)
+          img_cell:
+            - width: 18px
+            - height: 18px
+            - justify-self: center
+            - align-self: center
+          icon:
+            - width: 16px
+            - height: 16px
+            - position: relative
+            - color: |
+                [[[
+                  const t = parseFloat(entity.state);
+                  if (t >= 30) return 'red';
+                  if (t >= 27) return '#f58f01ff';
+                  if (t < 17) return '#25a6f1ff';
+                  return 'var(--primary-text-color)';
+                ]]]
+          name:
+            - font-size: 14px
+            - font-weight: 700
+            - color: |
+                [[[
+                  const t = parseFloat(entity.state);
+                  if (t >= 30) return 'red';
+                  if (t >= 27) return '#f58f01ff';
+                  if (t < 17) return '#25a6f1ff';
+                  return 'var(--primary-text-color)';
+                ]]]
+      - type: custom:button-card
+        entity: sensor.plant_sensor_2_humidity
+        icon: mdi:water-percent
+        show_state: false
+        show_label: false
+        tap_action:
+          action: more-info
+        name: |
+          [[[
+            const v = parseFloat(entity.state).toFixed(1);
+            return `${v}<span style="font-size: 11px; opacity: 0.75;">%</span>`;
+          ]]]
+        styles:
+          grid:
+            - grid-template-areas: '"i n"'
+            - grid-template-columns: min-content auto
+            # Row hugs the icon+value line; leftover chip height is split
+            # evenly above/below instead of being dumped under the content.
+            - grid-template-rows: min-content
+            - gap: 6px
+            - align-items: center
+            - align-content: center
+            - justify-content: center
+          card:
+            # Fixed height + explicitly sized img_cell: height alone collapses
+            # the icon cell (button-card's default icon is absolutely
+            # positioned), padding alone lets the 1fr row inflate. Both = stable.
+            - height: 34px
+            - padding: 0 12px
+#            - border: 1px solid color-mix(in srgb, var(--room-office) 30%, transparent)
+#            - border: 1px solid color-mix(in srgb, var(--room-bedroom) 30%, transparent)
+#            - box-shadow: none
+#            - border-radius: var(--ha-card-border-radius)
+#            - background: color-mix(in srgb, var(--room-bedroom) 10%, transparent)
+          img_cell:
+            - width: 18px
+            - height: 18px
+            - justify-self: center
+            - align-self: center
+          icon:
+            - width: 16px
+            - height: 16px
+            - position: relative
+            - color: |
+                [[[
+                  return parseFloat(entity.state) >= 70
+                    ? 'red' : 'var(--primary-text-color)';
+                ]]]
+          name:
+            - font-size: 14px
+            - font-weight: 700
+            - color: |
+                [[[
+                  return parseFloat(entity.state) >= 70
+                    ? 'red' : 'var(--primary-text-color)';
+                ]]]
+      - type: custom:gap-card
+        height: 30px
+
+
+
+
   - type: custom:gap-card
     height: 40px
   - type: custom:decluttering-card
@@ -55,23 +189,28 @@ cards:
     variables:
       - name: Lights
       - text_colour: var(--room-lounge)
-      - margin_top: "-5px"
 
-  - type: custom:button-card
-    template: bubble_light
-    variables:
-      entity_id: light.lounge_light
-      name: Lounge Light
-      icon: mdi:sofa-outline
-      lock_entity: input_boolean.loungelightlock_switch
-      motion_entity: binary_sensor.loungemotion_purple2_occupancy
+  - type: horizontal-stack
+    cards:
+ 
+      - type: custom:button-card
+        template: bubble_light_v2
+        section_mode: true
+        show_state: false
+        variables:
+          entity_id: light.lounge_light
+          name: Lounge Light
+          icon: mdi:sofa-outline
+          lock_entity: input_boolean.loungelightlock_switch
+          motion_entity: binary_sensor.loungemotion_purple2_occupancy
+      - type: custom:gap-card
+        height: 40px
 
   - type: custom:decluttering-card
     template: separator
     variables:
       - name: Switches
       - text_colour: var(--room-lounge)
-      - margin_top: "-5px"
   - type: horizontal-stack
     cards:
       - type: custom:button-card
@@ -79,12 +218,16 @@ cards:
         entity: switch.tuya_pink_2
         name: Pedestal Fan
         icon: mdi:fan
+        variables:
+          attribute_entity: sensor.tuya_pink_2_power
 
       - type: custom:button-card
         template: bubble_lookalike
         entity: switch.smart_switch_s3
         name: Subwoofer
         icon: mdi:speaker
+        variables:
+          attribute_entity: sensor.smart_switch_s3_power
 
       # - type: custom:button-card
       #   template: bubble_lookalike

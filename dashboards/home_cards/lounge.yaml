@@ -10,7 +10,22 @@ type: custom:button-card
 template: room_card
 variables:
   accent_color: var(--room-lounge)
-name: Lounge
+name: |
+  [[[
+    const temp = parseFloat(states['sensor.plant_sensor_2_temperature'].state).toFixed(1);
+    const hum = parseFloat(states['sensor.plant_sensor_2_humidity'].state).toFixed(1);
+    let emoji_temp = '';
+    if (temp >= 33) emoji_temp = '🔥🔥🔥';
+    else if (temp >= 30) emoji_temp = '🔥🔥';
+    else if (temp >= 27) emoji_temp = '🔥';
+    else if (temp < 17) emoji_temp = '❄️';
+    let emoji_hum = '';
+    if (hum >= 70) emoji_hum = '💧';
+    return `<span style="display: inline-flex; align-items: center; font-size: 16px;">
+      <span>Lounge&nbsp;</span>
+      <span style="font-size: 9px;">${emoji_temp}${emoji_hum}</span>
+    </span>`;
+  ]]]
 icon: |
   [[[
     var roomicon = 'mdi:sofa';
@@ -50,13 +65,29 @@ label: |
     } else {
       lounge = ' ';
     }
-      return lounge;
+
+    const temp = parseFloat(states['sensor.plant_sensor_1_temperature'].state).toFixed(1);
+    const hum = parseFloat(states['sensor.plant_sensor_2_humidity'].state).toFixed(1);
+    let tempColor = 'inherit';
+    if (temp >= 30) tempColor = 'red';
+    else if (temp >= 27) tempColor = '#f58f01ff';
+    else if (temp < 17) tempColor = '#25a6f1ff';
+    let humColor = 'inherit';
+    if (hum >= 70) humColor = 'red';
+    return `<span style="color: ${tempColor}">${temp}°C </span>
+      •
+      <span style="color: ${humColor}">${hum}%</span>
+      <br>${lounge}
+    `;
   ]]]
 custom_fields:
   i:
     card:
       type: custom:mini-media-player
       entity: media_player.living_room_shield_master
+      tap_action:
+        action: navigate
+        navigation_path: '#room_lounge'
       volume_stateless: true
       toggle_power: true
       group: false
@@ -73,6 +104,7 @@ custom_fields:
         controls: true
         name: true
         info: true
+        progress: true
       card_mod:
         style: >
           :host {

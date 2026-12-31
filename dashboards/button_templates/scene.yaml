@@ -11,9 +11,12 @@ scene:
       - height: 66px
       #      - width: 90px
       - padding: 5px 0px 5px 0px # Top, Right, Bottom, Left = 20px
+      - transition: background-color 1s ease-in-out
+
     icon:
       - width: 1.5em
       - height: 1.5em
+      - transition: color 1s ease-in-out
     name:
       - justify-self: center
       - font-size: 14px
@@ -26,6 +29,7 @@ scene:
       - justify-self: center
       - border-radius: 50%
       - background: white
+      - transition: background-color 1s ease-in-out
 
   state:
     - id: state_off
